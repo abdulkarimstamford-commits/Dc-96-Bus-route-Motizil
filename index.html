@@ -1,0 +1,1571 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DC96 Route-02 Reunion — Dhaka College 96 Mega Reunion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#061229',
+              900: '#0A1D42',
+              800: '#102A5C',
+              700: '#1A3B7A',
+            },
+            gold: {
+              300: '#F5DF99',
+              400: '#E8C563',
+              500: '#D4AF37',
+              600: '#B59024',
+            },
+            truecaller: {
+              500: '#0087FF',
+              600: '#006FD6',
+            },
+            whatsapp: {
+              500: '#25D366',
+              600: '#1EBE5D',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle marble-like gold & navy texture for premium event aesthetic */
+    body {
+      background-color: #F4F6FA;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(10, 29, 66, 0.06) 0px, transparent 50%);
+    }
+    .gold-border-glow {
+      box-shadow: 0 4px 20px -2px rgba(10, 29, 66, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
+    .modal-backdrop {
+      animation: fadeIn 0.18s ease-out;
+    }
+    .modal-panel {
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top App Navigation Bar -->
+  <nav class="sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/40 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <!-- DC96 Emblem SVG -->
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 p-0.5 shadow-inner shrink-0">
+          <div class="w-full h-full rounded-full bg-navy-950 flex items-center justify-center text-gold-400 font-extrabold text-xs tracking-tighter">
+            DC'96
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-base sm:text-lg tracking-tight text-white">DC96 Route-02</span>
+            <span id="syncStatusBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 flex items-center gap-1.5">
+              <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="syncStatusText">Connecting...</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-tight">Dhaka College HSC 96 Alumni Association</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="adminToggleBtn" onclick="handleAdminToggle()" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95" title="Coordinator Admin Lock">
+          <svg id="adminLockIcon" class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="adminStatusLabel" class="hidden sm:inline">Admin Lock</span>
+        </button>
+        <button onclick="copyFullList()" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-300 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95" title="Copy Passenger List">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span class="hidden sm:inline">Copy List</span>
+        </button>
+        <button onclick="requestAddPassenger()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-navy-950 text-xs font-bold flex items-center gap-1 shadow transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+          </svg>
+          <span>Add Person</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 space-y-5">
+
+    <!-- Royal Navy & Gold Event Hero Banner -->
+    <header class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white p-5 sm:p-7 border-2 border-gold-500/60 shadow-xl">
+      <!-- Decorative Gold Corner Accents -->
+      <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gold-500/15 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-gold-400/10 blur-2xl"></div>
+
+      <div class="relative z-10 text-center space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-semibold tracking-wide">
+          <span>🎓 DHAKA COLLEGE HSC '96 ALUMNI ASSOCIATION</span>
+        </div>
+
+        <h1 class="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-white to-gold-300">
+          Dhaka College 96 Mega Reunion
+        </h1>
+
+        <div class="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-bold text-gold-300">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Date: 19 December 2026</span>
+        </div>
+      </div>
+
+      <!-- Bus Schedule Route Card -->
+      <div class="relative z-10 mt-5 rounded-xl bg-navy-950/75 border border-gold-500/40 p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-gold-500 text-navy-950 font-extrabold text-xs uppercase tracking-wider">
+              Bus Schedule: Route-02
+            </span>
+            <span class="text-xs text-gold-300 font-medium">AC / Executive Coach</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
+            Motijil &rarr; Gulisthan &rarr; Motso Bhavan &rarr; Magbazar &rarr; Mohakhali &rarr; Banani &rarr; Uttara &rarr; Tongi &rarr; <span class="text-gold-300 font-bold">BKSP</span>
+          </p>
+        </div>
+
+        <!-- Inline Bus Icon Badge -->
+        <div class="self-end sm:self-center shrink-0 flex items-center gap-2 bg-navy-800/90 px-3 py-2 rounded-xl border border-gold-400/30">
+          <svg class="w-7 h-7 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/>
+            <path d="M4 11h16"/>
+            <path d="M8 4v7"/>
+            <path d="M16 4v7"/>
+            <circle cx="7.5" cy="18.5" r="1.5" fill="currentColor"/>
+            <circle cx="16.5" cy="18.5" r="1.5" fill="currentColor"/>
+          </svg>
+          <div class="text-left">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Destination</div>
+            <div class="text-xs font-bold text-gold-300">BKSP Campus</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice Banner -->
+      <div class="relative z-10 mt-3 rounded-xl bg-gold-500/10 border border-gold-400/30 px-3.5 py-2.5 text-xs text-slate-200 leading-relaxed">
+        <span class="font-bold text-gold-300">Notice:</span> ***Friends, if anyone else wants to go on this route bus, then contact
+        <a href="tel:01628219546" onclick="showQuickDialerHelper('01628219546', 'Mohammad Abdul Karim')" class="underline decoration-gold-400 font-semibold text-white hover:text-gold-300">me(01628219546)</a>
+        or
+        <a href="tel:01712751489" onclick="showQuickDialerHelper('01712751489', 'Advocate Abul Bashar')" class="underline decoration-gold-400 font-semibold text-white hover:text-gold-300">Advocate Abul Bashar (01712751489)</a> , thank you all*****
+      </div>
+    </header>
+
+    <!-- Summary Stats + Search & Filter Bar -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      <!-- Stats Cards -->
+      <div class="md:col-span-5 grid grid-cols-2 gap-3">
+        <div class="bg-white rounded-2xl p-3.5 gold-border-glow flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Listed Entries</p>
+            <p id="statEntries" class="text-2xl font-extrabold text-navy-900 mt-0.5">11</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center font-bold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-3.5 border border-gold-500/60 shadow-md flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Total Persons</p>
+            <p id="statPersons" class="text-2xl font-extrabold text-white mt-0.5">30</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400/40 text-gold-300 flex items-center justify-center font-extrabold text-sm">
+            30
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Search & Pick-up Filter -->
+      <div class="md:col-span-7 bg-white rounded-2xl p-2.5 gold-border-glow flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search by name, number, or pick-up point..."
+            class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800 focus:bg-white transition"
+          />
+        </div>
+
+        <select
+          id="pickupFilter"
+          class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-navy-800"
+        >
+          <option value="ALL">All Pick-up Points</option>
+          <option value="Motizil">Motizil</option>
+          <option value="Gulisthan GPO">Gulisthan GPO</option>
+          <option value="Motso">Motso Bhavan</option>
+          <option value="Mohakhali">Mohakhali</option>
+          <option value="Mogbazar">Mogbazar</option>
+          <option value="Airport">Airport</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Legend for Quick Actions -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600">
+      <span class="font-bold text-navy-900 uppercase tracking-wider text-[11px]">Route-02 Passenger Directory</span>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Direct Dialer
+        </span>
+        <span class="inline-flex items-center gap-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-whatsapp-500"></span> WhatsApp Chat
+        </span>
+        <span class="inline-flex items-center gap-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-truecaller-500"></span> Truecaller ID
+        </span>
+      </div>
+    </div>
+
+    <!-- Passenger List Container (Hybrid Responsive Cards + Desktop Table Header) -->
+    <section class="bg-white rounded-2xl gold-border-glow overflow-hidden">
+      <!-- Desktop Column Header -->
+      <div class="hidden md:grid md:grid-cols-12 bg-navy-900 text-gold-300 text-xs font-bold uppercase tracking-wider px-5 py-3.5 border-b border-gold-500/40">
+        <div class="col-span-4">Passenger Name &amp; Quick Connect</div>
+        <div class="col-span-3">Pick-up Point</div>
+        <div class="col-span-4">Contact No &amp; Actions</div>
+        <div class="col-span-1 text-center">Person</div>
+      </div>
+
+      <!-- Dynamic List Rows -->
+      <div id="passengerListContainer" class="divide-y divide-slate-200/80">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden py-12 px-4 text-center">
+        <p class="text-slate-500 font-medium text-sm">No matching passenger found on Route-02.</p>
+        <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition">
+          Reset Search
+        </button>
+      </div>
+
+      <!-- Total Footer Bar -->
+      <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white px-5 py-4 flex items-center justify-between border-t-2 border-gold-500">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
+          <span class="text-sm sm:text-base font-bold tracking-wide text-gold-300 uppercase">Total Confirmed Seats (Route-02)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-300 uppercase font-semibold">Total</span>
+          <span id="footerTotalPersons" class="px-3.5 py-1 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-lg sm:text-xl shadow">
+            30
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- In Charge / Route Coordinators Footer Section -->
+    <section class="rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white p-5 sm:p-6 border-2 border-gold-500/60 shadow-lg space-y-4">
+      <div class="flex items-center justify-between border-b border-gold-500/30 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Route-02 Management</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">In Charge</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-semibold">
+          24/7 Reunion Support
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Coordinator 1 -->
+        <div class="rounded-xl bg-navy-950/80 border border-gold-500/35 p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Coordinator 01</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-navy-800 text-slate-300 border border-slate-700">DC '96</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-1">Mohammad Abdul Karim</h3>
+            <p class="text-sm font-mono text-gold-300 mt-0.5">Phone: 01628219546</p>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <a
+              href="tel:01628219546"
+              onclick="showQuickDialerHelper('01628219546', 'Mohammad Abdul Karim')"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow transition active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <span>Call</span>
+            </a>
+
+            <a
+              href="https://wa.me/8801628219546?text=Assalamu%20Alaikum%20Mohammad%20Abdul%20Karim%2C%20regarding%20Dhaka%20College%2096%20Mega%20Reunion%20Route-02%20Bus."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-whatsapp-500 hover:bg-whatsapp-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow transition active:scale-95"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <button
+              onclick="openTruecallerModal('Mohammad Abdul Karim', '01628219546', 'Gulisthan GPO (In Charge)')"
+              class="py-2.5 px-3 rounded-xl bg-truecaller-500 hover:bg-truecaller-600 text-white text-xs font-bold flex items-center justify-center gap-1 shadow transition active:scale-95"
+              title="Verify on Truecaller"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+              <span class="hidden xs:inline">ID</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="copySingleNumber('01628219546')"
+              class="py-2.5 px-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-500/30 text-xs font-bold flex items-center justify-center shadow transition active:scale-95"
+              title="Copy Number"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Coordinator 2 -->
+        <div class="rounded-xl bg-navy-950/80 border border-gold-500/35 p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Coordinator 02</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-navy-800 text-slate-300 border border-slate-700">DC '96</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-1">Advocate Abul Bashar</h3>
+            <p class="text-sm font-mono text-gold-300 mt-0.5">Phone: +880 1712-751489</p>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <a
+              href="tel:+8801712751489"
+              onclick="showQuickDialerHelper('+880 1712-751489', 'Advocate Abul Bashar')"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow transition active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <span>Call</span>
+            </a>
+
+            <a
+              href="https://wa.me/8801712751489?text=Assalamu%20Alaikum%20Advocate%20Abul%20Bashar%2C%20regarding%20Dhaka%20College%2096%20Mega%20Reunion%20Route-02%20Bus."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-whatsapp-500 hover:bg-whatsapp-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow transition active:scale-95"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <button
+              onclick="openTruecallerModal('Advocate Abul Bashar', '+880 1712-751489', 'Gulisthan GPO (In Charge)')"
+              class="py-2.5 px-3 rounded-xl bg-truecaller-500 hover:bg-truecaller-600 text-white text-xs font-bold flex items-center justify-center gap-1 shadow transition active:scale-95"
+              title="Verify on Truecaller"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+              <span class="hidden xs:inline">ID</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="copySingleNumber('+8801712751489')"
+              class="py-2.5 px-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-500/30 text-xs font-bold flex items-center justify-center shadow transition active:scale-95"
+              title="Copy Number"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  <!-- Coordinator PIN Verification Modal -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 modal-backdrop" onclick="closePinModal()">
+    <div class="bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border border-gold-500/50 modal-panel" onclick="event.stopPropagation()">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between border-b border-gold-500/40">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <div>
+            <h3 class="font-bold text-base text-gold-300">Coordinator Admin Lock</h3>
+            <p class="text-[11px] text-slate-300">Protects official Route-02 live cloud list</p>
+          </div>
+        </div>
+        <button onclick="closePinModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="pinForm" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Enter Coordinator PIN</label>
+          <input
+            id="pinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="8"
+            required
+            placeholder="••••"
+            class="w-full px-4 py-3 text-center text-lg font-mono font-extrabold tracking-[0.35em] border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800"
+          />
+          <p class="text-[11px] text-slate-500 mt-2 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2">
+            <span class="font-bold text-navy-900">Organizer PIN:</span> <span class="font-mono font-bold text-navy-900">9696</span> (Only coordinators should unlock to add, edit, or remove passengers across all devices).
+          </p>
+          <p id="pinErrorMsg" class="hidden text-xs font-bold text-red-600 mt-1.5">Incorrect PIN. Please enter 9696.</p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="closePinModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 text-xs font-bold shadow">
+            Unlock Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Passenger Modal -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4 modal-backdrop" onclick="closeAddModal(event)">
+    <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-gold-500/40 modal-panel" onclick="event.stopPropagation()">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between border-b border-gold-500/40">
+        <div>
+          <h3 id="modalFormTitle" class="font-bold text-base text-gold-300">Add Route-02 Passenger</h3>
+          <p id="modalFormSubtitle" class="text-xs text-slate-300">Syncs live across all connected phones</p>
+        </div>
+        <button onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addPassengerForm" class="p-5 space-y-3.5">
+        <input type="hidden" id="editDocId" value="" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+          <input id="newName" type="text" required placeholder="e.g. Tanvir Ahmed" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pick-up Point (Optional)</label>
+          <input id="newPickup" type="text" placeholder="e.g. Uttara / Banani / Motizil" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Contact No (comma for 2) *</label>
+            <input id="newPhone" type="tel" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Persons *</label>
+            <input id="newPersons" type="number" min="1" max="20" value="1" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            Cancel
+          </button>
+          <button type="submit" id="savePassengerBtn" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 text-xs font-bold shadow">
+            Save &amp; Sync Live
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 modal-backdrop" onclick="closeDeleteModal()">
+    <div class="bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border border-red-200 modal-panel" onclick="event.stopPropagation()">
+      <div class="p-5 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-extrabold text-slate-900">Remove Passenger?</h3>
+        <p id="deleteConfirmText" class="text-xs text-slate-600">Are you sure you want to remove this entry from the live Route-02 list?</p>
+        <div class="flex items-center justify-center gap-2 pt-2">
+          <button type="button" onclick="closeDeleteModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            Cancel
+          </button>
+          <button type="button" id="confirmDeleteBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow">
+            Remove Entry
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add New Passenger Modal -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4 modal-backdrop" onclick="closeAddModal(event)">
+    <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-gold-500/40 modal-panel" onclick="event.stopPropagation()">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between border-b border-gold-500/40">
+        <div>
+          <h3 class="font-bold text-base text-gold-300">Add Route-02 Passenger</h3>
+          <p class="text-xs text-slate-300">Updates your local session passenger list</p>
+        </div>
+        <button onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addPassengerForm" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+          <input id="newName" type="text" required placeholder="e.g. Tanvir Ahmed" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pick-up Point *</label>
+          <input id="newPickup" type="text" required placeholder="e.g. Uttara / Banani / Motizil" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Contact No *</label>
+            <input id="newPhone" type="tel" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Persons *</label>
+            <input id="newPersons" type="number" min="1" max="20" value="1" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 text-xs font-bold shadow">
+            Save Passenger
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-navy-950 text-gold-300 border border-gold-500/50 px-4 py-2.5 rounded-full text-xs font-semibold shadow-xl">
+    Copied to clipboard!
+  </div>
+
+  <!-- Android WebView / Hopweb & Iframe Dialer Action Sheet -->
+  <div id="dialerSheet" class="hidden fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:w-96 z-50 bg-navy-950 text-white rounded-2xl border-2 border-gold-500/70 p-4 shadow-2xl modal-panel">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          Phone Dialer Ready
+        </span>
+        <h4 id="dialerSheetName" class="text-sm font-extrabold text-white mt-0.5">Passenger Name</h4>
+        <p id="dialerSheetNumber" class="text-base font-mono font-bold text-gold-300 tracking-wide">01700000000</p>
+      </div>
+      <button type="button" onclick="closeDialerSheet()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2 mt-3">
+      <a
+        id="dialerDirectLink"
+        href="tel:01700000000"
+        class="py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center gap-1 text-center shadow transition"
+      >
+        <span>Open Dialer</span>
+      </a>
+      <a
+        id="dialerIntentLink"
+        href="intent:01700000000#Intent;scheme=tel;end"
+        class="py-2.5 px-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold flex items-center justify-center gap-1 text-center shadow transition"
+      >
+        <span>Android App</span>
+      </a>
+      <button
+        type="button"
+        id="dialerCopyBtn"
+        class="py-2.5 px-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-[11px] font-extrabold flex items-center justify-center gap-1 shadow transition"
+      >
+        <span>Copy No.</span>
+      </button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // CONFIGURATION:
+    // 1. Automatically uses injected platform Firebase config when available.
+    // 2. When exporting this file to Hopweb APK or GitHub Pages, paste your own
+    //    Firebase Web App config object into CUSTOM_FIREBASE_CONFIG below!
+    // =========================================================================
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const COORDINATOR_PIN = "9696";
+
+    // Exact 11 Initial Passenger Entries from the Dhaka College 96 Mega Reunion Route-02 List
+    const INITIAL_PASSENGERS = [
+      {
+        id: 'p_01',
+        order: 1,
+        serial: '1',
+        name: 'Shiplu',
+        pickup: 'Motizil',
+        phones: ['01713329837'],
+        persons: 1
+      },
+      {
+        id: 'p_02',
+        order: 2,
+        serial: '2',
+        name: 'Abul Bashar',
+        pickup: 'Gulisthan GPO',
+        phones: ['01712751489'],
+        persons: 3
+      },
+      {
+        id: 'p_03',
+        order: 3,
+        serial: '3',
+        name: 'Abdul Karim',
+        pickup: 'Gulisthan GPO',
+        phones: ['01628219546'],
+        persons: 4
+      },
+      {
+        id: 'p_04',
+        order: 4,
+        serial: '4',
+        name: 'Tutul+Shamser',
+        pickup: 'Gulisthan GPO',
+        phones: ['01911726232', '01621086397'],
+        persons: 2
+      },
+      {
+        id: 'p_05',
+        order: 5,
+        serial: '5',
+        name: 'Kamal Das',
+        pickup: 'Gulisthan GPO',
+        phones: ['01716713384'],
+        persons: 1
+      },
+      {
+        id: 'p_06',
+        order: 6,
+        serial: '6',
+        name: 'Advocate Jalal Ahmed',
+        pickup: 'MotsoBhavan',
+        phones: ['01970703451'],
+        persons: 6
+      },
+      {
+        id: 'p_07',
+        order: 7,
+        serial: '7',
+        name: 'Khorshed Alom Akash',
+        pickup: '',
+        phones: ['01715305373'],
+        persons: 4
+      },
+      {
+        id: 'p_08',
+        order: 8,
+        serial: '8',
+        name: 'Zorirul',
+        pickup: 'Mohakhali',
+        phones: ['01676148510'],
+        persons: 3
+      },
+      {
+        id: 'p_09',
+        order: 9,
+        serial: '09',
+        name: 'Mosharraf Hussain Khalifa',
+        pickup: 'Mogbazar',
+        phones: ['01712868261'],
+        persons: 4
+      },
+      {
+        id: 'p_10',
+        order: 10,
+        serial: '10',
+        name: 'Asif ul Islam Dani',
+        pickup: 'Motso Bhavan',
+        phones: ['01710883490'],
+        persons: 1
+      },
+      {
+        id: 'p_11',
+        order: 11,
+        serial: '11',
+        name: 'Tazrul Hussain Taj',
+        pickup: 'Airport',
+        phones: ['01723-615201'],
+        persons: 1
+      }
+    ];
+
+    // App State
+    let passengers = [...INITIAL_PASSENGERS];
+    let isAdminUnlocked = false;
+    let pendingAdminAction = null;
+    let pendingDeleteId = null;
+
+    // Firebase Runtime References
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudConnected = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'dc96-route02-reunion';
+
+    /**
+     * Updates the Live Sync status pill in the top header.
+     */
+    function setSyncStatus(mode, label) {
+      const badge = document.getElementById('syncStatusBadge');
+      const dot = document.getElementById('syncStatusDot');
+      const text = document.getElementById('syncStatusText');
+      if (!badge || !dot || !text) return;
+
+      text.textContent = label;
+      if (mode === 'cloud') {
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center gap-1.5';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+      } else {
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 flex items-center gap-1.5';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+      }
+    }
+
+    /**
+     * Initializes Firebase Firestore for real-time cross-device updates,
+     * with automatic fallback to offline/local mode if exported without keys.
+     */
+    async function initCloudSync() {
+      let activeConfig = null;
+
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          activeConfig = JSON.parse(__firebase_config);
+        } catch (e) {
+          activeConfig = null;
+        }
+      } else if (CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
+        activeConfig = CUSTOM_FIREBASE_CONFIG;
+      }
+
+      if (!activeConfig || !activeConfig.apiKey) {
+        isCloudConnected = false;
+        setSyncStatus('local', 'Local Mode');
+        renderPassengers();
+        return;
+      }
+
+      try {
+        const app = initializeApp(activeConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore operation
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) {
+          setSyncStatus('local', 'Local Mode');
+          renderPassengers();
+          return;
+        }
+
+        // RULE 1: Strict public data path for shared reunion directory
+        const passengersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'dc96_route02_passengers');
+
+        // Seed initial 11 passengers if cloud collection is empty
+        const existingSnap = await getDocs(passengersColRef);
+        if (existingSnap.empty) {
+          for (const item of INITIAL_PASSENGERS) {
+            await setDoc(doc(passengersColRef, item.id), item);
+          }
+        }
+
+        // RULE 2: Simple collection query with onSnapshot + error callback, sorted in JS
+        onSnapshot(
+          passengersColRef,
+          (snapshot) => {
+            const cloudList = [];
+            snapshot.forEach((docSnap) => {
+              cloudList.push({ id: docSnap.id, ...docSnap.data() });
+            });
+
+            // Sort in memory by order number
+            cloudList.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+
+            if (cloudList.length > 0) {
+              passengers = cloudList;
+            }
+            isCloudConnected = true;
+            setSyncStatus('cloud', 'Live Cloud Sync');
+            renderPassengers();
+          },
+          (error) => {
+            console.error('Firestore listener error:', error);
+            isCloudConnected = false;
+            setSyncStatus('local', 'Local Mode');
+            renderPassengers();
+          }
+        );
+      } catch (err) {
+        console.error('Firebase initialization failed:', err);
+        isCloudConnected = false;
+        setSyncStatus('local', 'Local Mode');
+        renderPassengers();
+      }
+    }
+
+    /**
+     * Normalizes Bangladeshi phone numbers into international format (8801XXXXXXXXX)
+     * for WhatsApp deep links.
+     */
+    function formatBDPhone(raw) {
+      const digits = raw.replace(/\D/g, '');
+      if (digits.startsWith('880')) return digits;
+      if (digits.startsWith('0')) return '88' + digits;
+      return '880' + digits;
+    }
+
+    /**
+     * Detects Bangladeshi mobile carrier from prefix for Truecaller ID preview.
+     */
+    function detectBDCarrier(raw) {
+      const intl = formatBDPhone(raw);
+      const prefix = intl.substring(2, 5);
+      if (prefix === '017' || prefix === '013') return 'Grameenphone (GP)';
+      if (prefix === '018') return 'Robi Axiata';
+      if (prefix === '016') return 'Airtel Bangladesh';
+      if (prefix === '019' || prefix === '014') return 'Banglalink';
+      if (prefix === '015') return 'Teletalk';
+      return 'Bangladesh Mobile';
+    }
+
+    /**
+     * Builds WhatsApp deep link with pre-filled Reunion Route-02 message.
+     */
+    function getWhatsAppUrl(name, rawPhone) {
+      const intlPhone = formatBDPhone(rawPhone);
+      const msg = encodeURIComponent(
+        `Hello ${name}, regarding Dhaka College 96 Mega Reunion (19 Dec 2026) - Route-02 Bus.`
+      );
+      return `https://wa.me/${intlPhone}?text=${msg}`;
+    }
+
+    /**
+     * Cleans phone number to pure dialable format (preserves leading + if present, strips dashes/spaces).
+     */
+    function getCleanDialNumber(rawPhone) {
+      const trimmed = String(rawPhone).trim();
+      const hasPlus = trimmed.startsWith('+');
+      const digitsOnly = trimmed.replace(/\D/g, '');
+      return hasPlus ? `+${digitsOnly}` : digitsOnly;
+    }
+
+    /**
+     * Builds direct dial pad tel: URI using clean digits.
+     */
+    function getTelUrl(rawPhone) {
+      return `tel:${getCleanDialNumber(rawPhone)}`;
+    }
+
+    /**
+     * Shows the non-blocking Quick Dialer Helper bar at the bottom without preventing
+     * native <a href="tel:..."> behavior in WebView or mobile browsers.
+     */
+    function showQuickDialerHelper(rawPhone, personName = 'Passenger') {
+      const cleanNum = getCleanDialNumber(rawPhone);
+      const telUri = `tel:${cleanNum}`;
+      const intentUri = `intent:${cleanNum}#Intent;scheme=tel;end`;
+
+      const sheet = document.getElementById('dialerSheet');
+      document.getElementById('dialerSheetName').textContent = personName;
+      document.getElementById('dialerSheetNumber').textContent = rawPhone;
+      document.getElementById('dialerDirectLink').href = telUri;
+      document.getElementById('dialerIntentLink').href = intentUri;
+
+      const copyBtn = document.getElementById('dialerCopyBtn');
+      copyBtn.onclick = function () {
+        copySingleNumber(cleanNum);
+      };
+
+      sheet.classList.remove('hidden');
+    }
+
+    function closeDialerSheet() {
+      document.getElementById('dialerSheet').classList.add('hidden');
+    }
+
+    function copySingleNumber(rawOrClean) {
+      const cleanNum = getCleanDialNumber(rawOrClean);
+      const textarea = document.createElement('textarea');
+      textarea.value = cleanNum;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${cleanNum} — paste in Phone Dialer!`);
+      } catch (err) {
+        showToast('Could not copy number.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * Coordinator Admin PIN Gate
+     */
+    function updateAdminUI() {
+      const btn = document.getElementById('adminToggleBtn');
+      const label = document.getElementById('adminStatusLabel');
+      const icon = document.getElementById('adminLockIcon');
+
+      if (isAdminUnlocked) {
+        btn.className = 'p-2.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/35 border border-emerald-400/50 text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition active:scale-95';
+        label.textContent = 'Admin Unlocked';
+        icon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+      } else {
+        btn.className = 'p-2.5 sm:px-3 sm:py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95';
+        label.textContent = 'Admin Lock';
+        icon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+      }
+      renderPassengers();
+    }
+
+    function handleAdminToggle() {
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        updateAdminUI();
+        showToast('Coordinator Admin Locked.');
+      } else {
+        pendingAdminAction = null;
+        openPinModal();
+      }
+    }
+
+    function requireAdmin(callback) {
+      if (isAdminUnlocked) {
+        callback();
+      } else {
+        pendingAdminAction = callback;
+        openPinModal();
+      }
+    }
+
+    function openPinModal() {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinErrorMsg').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pinInput').focus(), 80);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+      pendingAdminAction = null;
+    }
+
+    document.getElementById('pinForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const entered = document.getElementById('pinInput').value.trim();
+      if (entered === COORDINATOR_PIN) {
+        isAdminUnlocked = true;
+        const actionToRun = pendingAdminAction;
+        closePinModal();
+        updateAdminUI();
+        showToast('Coordinator Admin Unlocked!');
+        if (typeof actionToRun === 'function') {
+          actionToRun();
+        }
+      } else {
+        document.getElementById('pinErrorMsg').classList.remove('hidden');
+      }
+    });
+
+    function requestAddPassenger() {
+      requireAdmin(() => openAddModal());
+    }
+
+    function requestEditPassenger(id) {
+      requireAdmin(() => openEditModal(id));
+    }
+
+    function requestDeletePassenger(id) {
+      requireAdmin(() => openDeleteModal(id));
+    }
+
+    /**
+     * Renders a single phone row with clean native <a href="tel:..."> Dialer, WhatsApp, Truecaller, and Copy buttons.
+     */
+    function renderPhoneActionRow(passenger, phone, labelPrefix = '') {
+      const telHref = getTelUrl(phone);
+      const waHref = getWhatsAppUrl(passenger.name, phone);
+      const safeName = passenger.name.replace(/'/g, "\\'");
+      const safePickup = (passenger.pickup || 'Route-02').replace(/'/g, "\\'");
+
+      return `
+        <div class="flex items-center justify-between sm:justify-start gap-2 bg-slate-50/90 px-2.5 py-1.5 rounded-xl border border-slate-200/80">
+          <a
+            href="${telHref}"
+            onclick="showQuickDialerHelper('${phone}', '${safeName}')"
+            class="font-mono text-xs sm:text-[13px] font-bold text-navy-900 hover:text-emerald-700 transition tracking-tight"
+          >
+            ${labelPrefix ? `<span class="text-[10px] font-sans font-semibold text-slate-400 mr-1">${labelPrefix}:</span>` : ''}${phone}
+          </a>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Native Direct Dial Pad Call Button -->
+            <a
+              href="${telHref}"
+              onclick="showQuickDialerHelper('${phone}', '${safeName}')"
+              title="Call ${passenger.name} (${phone})"
+              class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-sm transition active:scale-90"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </a>
+
+            <!-- Direct WhatsApp Chat Button -->
+            <a
+              href="${waHref}"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open WhatsApp chat with ${passenger.name}"
+              class="w-8 h-8 rounded-lg bg-whatsapp-500 hover:bg-whatsapp-600 text-white flex items-center justify-center shadow-sm transition active:scale-90"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+            </a>
+
+            <!-- Truecaller Caller ID Lookup Button -->
+            <button
+              type="button"
+              onclick="openTruecallerModal('${safeName}', '${phone}', '${safePickup}')"
+              title="Truecaller Caller ID for ${passenger.name}"
+              class="w-8 h-8 rounded-lg bg-truecaller-500 hover:bg-truecaller-600 text-white flex items-center justify-center shadow-sm transition active:scale-90"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </button>
+
+            <!-- 1-Tap Copy Phone Number -->
+            <button
+              type="button"
+              onclick="copySingleNumber('${phone}')"
+              title="Copy ${phone}"
+              class="w-8 h-8 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition active:scale-90"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Renders the passenger list and updates summary counters.
+     */
+    function renderPassengers() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const pickupFilter = document.getElementById('pickupFilter').value.toLowerCase();
+      const container = document.getElementById('passengerListContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = passengers.filter((p) => {
+        const pickupText = (p.pickup || '').toLowerCase();
+        const matchesQuery =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          pickupText.includes(query) ||
+          (p.phones || []).some((num) => num.replace(/\D/g, '').includes(query.replace(/\D/g, '')) && query.replace(/\D/g, '').length > 0) ||
+          (p.phones || []).some((num) => num.toLowerCase().includes(query));
+
+        const matchesPickup =
+          pickupFilter === 'all' || pickupText.includes(pickupFilter);
+
+        return matchesQuery && matchesPickup;
+      });
+
+      // Update totals across all passengers
+      const totalEntries = passengers.length;
+      const totalPersons = passengers.reduce((sum, p) => sum + Number(p.persons || 0), 0);
+      document.getElementById('statEntries').textContent = totalEntries;
+      document.getElementById('statPersons').textContent = totalPersons;
+      document.getElementById('footerTotalPersons').textContent = totalPersons;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered
+        .map((p, idx) => {
+          const phonesList = Array.isArray(p.phones) && p.phones.length > 0 ? p.phones : [''];
+          const primaryPhone = phonesList[0];
+          const primaryWa = getWhatsAppUrl(p.name, primaryPhone);
+          const safeName = p.name.replace(/'/g, "\\'");
+          const safePickup = (p.pickup || 'Route-02').replace(/'/g, "\\'");
+          const displaySerial = p.serial || String(idx + 1);
+          const personFormatted = String(p.persons).padStart(2, '0');
+          const pickupDisplay = p.pickup && p.pickup.trim() !== ''
+            ? `<span>${p.pickup}</span>`
+            : `<span class="text-slate-400 italic text-xs">—</span>`;
+
+          // Handle single vs dual phone numbers cleanly
+          const phoneRowsHtml =
+            phonesList.length === 1
+              ? renderPhoneActionRow(p, phonesList[0])
+              : `<div class="space-y-1.5">
+                  ${phonesList
+                    .map((ph, i) => {
+                      const label = p.name.includes('+') ? p.name.split('+')[i]?.trim() || `No. ${i + 1}` : `No. ${i + 1}`;
+                      return renderPhoneActionRow(p, ph, label);
+                    })
+                    .join('')}
+                </div>`;
+
+          // Coordinator Admin Edit/Delete buttons (visible when Admin Unlocked)
+          const adminControlsHtml = isAdminUnlocked
+            ? `<div class="flex items-center gap-1 mt-1.5">
+                <button
+                  type="button"
+                  onclick="requestEditPassenger('${p.id}')"
+                  class="px-2 py-0.5 rounded-md bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold transition"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  onclick="requestDeletePassenger('${p.id}')"
+                  class="px-2 py-0.5 rounded-md bg-red-100 hover:bg-red-200 text-red-700 text-[11px] font-bold transition"
+                >
+                  Remove
+                </button>
+              </div>`
+            : '';
+
+          return `
+            <div class="p-4 sm:px-5 sm:py-4 hover:bg-amber-50/40 transition grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center">
+              <!-- Column 1: Serial, Name & Quick WhatsApp/Truecaller Badge right beside Name -->
+              <div class="md:col-span-4 flex items-center justify-between md:justify-start gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-7 h-7 rounded-lg bg-navy-900 text-gold-300 font-extrabold text-xs flex items-center justify-center shrink-0">
+                    ${displaySerial}
+                  </span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h3 class="font-bold text-navy-950 text-sm sm:text-[15px] leading-snug">
+                        ${p.name}
+                      </h3>
+                      <!-- Direct WhatsApp Icon right beside Passenger Name -->
+                      <a
+                        href="${primaryWa}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Chat on WhatsApp with ${p.name}"
+                        class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-whatsapp-500/15 hover:bg-whatsapp-500 text-whatsapp-600 hover:text-white transition"
+                      >
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                      </a>
+                      <!-- Direct Truecaller Icon right beside Passenger Name -->
+                      <button
+                        type="button"
+                        onclick="openTruecallerModal('${safeName}', '${primaryPhone}', '${safePickup}')"
+                        title="Truecaller Caller ID"
+                        class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-truecaller-500/15 hover:bg-truecaller-500 text-truecaller-600 hover:text-white transition"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                      </button>
+                    </div>
+                    ${adminControlsHtml}
+                  </div>
+                </div>
+
+                <!-- Mobile Person Count Pill -->
+                <div class="md:hidden shrink-0 px-2.5 py-1 rounded-lg bg-navy-900/5 border border-navy-900/15 text-navy-900 font-extrabold text-xs">
+                  ${personFormatted} ${p.persons > 1 ? 'Persons' : 'Person'}
+                </div>
+              </div>
+
+              <!-- Column 2: Pick-up Point -->
+              <div class="md:col-span-3 flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                ${pickupDisplay}
+              </div>
+
+              <!-- Column 3: Contact No & Dial / WhatsApp / Truecaller Buttons -->
+              <div class="md:col-span-4">
+                ${phoneRowsHtml}
+              </div>
+
+              <!-- Column 4: Desktop Person Count Badge -->
+              <div class="hidden md:flex md:col-span-1 justify-center">
+                <span class="w-9 h-9 rounded-xl bg-navy-900 text-gold-300 font-extrabold text-sm flex items-center justify-center shadow-sm">
+                  ${personFormatted}
+                </span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Opens Truecaller Caller ID Modal with carrier info and deep links.
+     */
+    function openTruecallerModal(name, phone, pickup) {
+      const initials = name
+        .split(/[\s+]+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0].toUpperCase())
+        .join('');
+
+      const intlDigits = formatBDPhone(phone);
+      const localWithoutZero = intlDigits.substring(3);
+
+      document.getElementById('tcAvatar').textContent = initials || 'DC';
+      document.getElementById('tcName').textContent = name;
+      document.getElementById('tcPhone').textContent = phone;
+      document.getElementById('tcCarrier').textContent = detectBDCarrier(phone);
+      document.getElementById('tcPickup').textContent = pickup || 'Route-02';
+      const tcCallBtn = document.getElementById('tcCallBtn');
+      tcCallBtn.href = getTelUrl(phone);
+      tcCallBtn.onclick = function () {
+        showQuickDialerHelper(phone, name);
+      };
+      document.getElementById('tcWaBtn').href = getWhatsAppUrl(name, phone);
+      document.getElementById('tcExternalLink').href = `https://www.truecaller.com/search/bd/${localWithoutZero}`;
+
+      document.getElementById('truecallerModal').classList.remove('hidden');
+    }
+
+    function closeTruecallerModal() {
+      document.getElementById('truecallerModal').classList.add('hidden');
+    }
+
+    function openAddModal() {
+      document.getElementById('editDocId').value = '';
+      document.getElementById('modalFormTitle').textContent = 'Add Route-02 Passenger';
+      document.getElementById('modalFormSubtitle').textContent = isCloudConnected
+        ? 'Syncs live across all connected phones'
+        : 'Saved to your local list';
+      document.getElementById('addPassengerForm').reset();
+      document.getElementById('newPersons').value = 1;
+      document.getElementById('addModal').classList.remove('hidden');
+    }
+
+    function openEditModal(id) {
+      const target = passengers.find((p) => p.id === id);
+      if (!target) return;
+
+      document.getElementById('editDocId').value = target.id;
+      document.getElementById('modalFormTitle').textContent = `Edit Entry #${target.serial}`;
+      document.getElementById('modalFormSubtitle').textContent = 'Changes update live across all phones';
+      document.getElementById('newName').value = target.name;
+      document.getElementById('newPickup').value = target.pickup || '';
+      document.getElementById('newPhone').value = (target.phones || []).join(', ');
+      document.getElementById('newPersons').value = target.persons || 1;
+      document.getElementById('addModal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.add('hidden');
+    }
+
+    function openDeleteModal(id) {
+      const target = passengers.find((p) => p.id === id);
+      if (!target) return;
+      pendingDeleteId = id;
+      document.getElementById('deleteConfirmText').textContent =
+        `Remove "${target.name}" (${target.persons} person${target.persons > 1 ? 's' : ''}) from the Route-02 bus list?`;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('deleteModal').classList.add('hidden');
+      pendingDeleteId = null;
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async function () {
+      if (!pendingDeleteId) return;
+      const targetId = pendingDeleteId;
+      closeDeleteModal();
+
+      if (isCloudConnected && db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'dc96_route02_passengers', targetId);
+          await deleteDoc(docRef);
+          showToast('Entry removed & synced across all phones!');
+        } catch (err) {
+          console.error('Error deleting passenger:', err);
+          showToast('Failed to remove entry.');
+        }
+      } else {
+        passengers = passengers.filter((p) => p.id !== targetId);
+        renderPassengers();
+        showToast('Entry removed from list.');
+      }
+    });
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('pickupFilter').value = 'ALL';
+      renderPassengers();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    /**
+     * Copies the full formatted passenger list using document.execCommand('copy').
+     */
+    function copyFullList() {
+      const totalPersons = passengers.reduce((sum, p) => sum + Number(p.persons || 0), 0);
+      const lines = [
+        'Dhaka College 96 Mega Reunion',
+        'Date: 19 December 2026',
+        'Bus schedule: Route-02(Motijil-Gulisthan-Motso Bhavan-Magbazar-Mohakhali-Banani-Uttara-Tongi-BKSP)',
+        '----------------------------------------',
+        ...passengers.map(
+          (p, i) =>
+            `${p.serial || i + 1}. ${p.name} | ${p.pickup || '-'} | ${(p.phones || []).join(', ')} | Person: ${String(p.persons).padStart(2, '0')}`
+        ),
+        '----------------------------------------',
+        `Total: ${totalPersons}`,
+        '',
+        'In Charge:',
+        'Mohammad Abdul Karim - 01628219546',
+        'Advocate Abul Bashar - +880 1712-751489'
+      ];
+
+      const textarea = document.createElement('textarea');
+      textarea.value = lines.join('\n');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Route-02 passenger list copied!');
+      } catch (err) {
+        showToast('Unable to copy list.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Event Listeners
+    document.getElementById('searchInput').addEventListener('input', renderPassengers);
+    document.getElementById('pickupFilter').addEventListener('change', renderPassengers);
+
+    document.getElementById('addPassengerForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const editId = document.getElementById('editDocId').value.trim();
+      const name = document.getElementById('newName').value.trim();
+      const pickup = document.getElementById('newPickup').value.trim();
+      const rawPhoneInput = document.getElementById('newPhone').value.trim();
+      const persons = parseInt(document.getElementById('newPersons').value, 10) || 1;
+
+      if (!name || !rawPhoneInput) return;
+
+      const parsedPhones = rawPhoneInput
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      closeAddModal();
+
+      if (editId) {
+        // Update existing passenger
+        if (isCloudConnected && db && currentUser) {
+          try {
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'dc96_route02_passengers', editId);
+            await updateDoc(docRef, {
+              name,
+              pickup,
+              phones: parsedPhones,
+              persons
+            });
+            showToast(`${name} updated across all devices!`);
+          } catch (err) {
+            console.error('Update error:', err);
+            showToast('Failed to update cloud entry.');
+          }
+        } else {
+          const idx = passengers.findIndex((p) => p.id === editId);
+          if (idx !== -1) {
+            passengers[idx] = { ...passengers[idx], name, pickup, phones: parsedPhones, persons };
+            renderPassengers();
+            showToast(`${name} updated!`);
+          }
+        }
+      } else {
+        // Add new passenger
+        const maxOrder = passengers.reduce((max, p) => Math.max(max, Number(p.order) || 0), 0);
+        const nextOrder = maxOrder + 1;
+        const nextSerial = String(nextOrder).padStart(2, '0');
+        const newDocId = `p_${Date.now()}`;
+
+        const newEntry = {
+          id: newDocId,
+          order: nextOrder,
+          serial: nextSerial,
+          name,
+          pickup,
+          phones: parsedPhones,
+          persons
+        };
+
+        if (isCloudConnected && db && currentUser) {
+          try {
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'dc96_route02_passengers', newDocId);
+            await setDoc(docRef, newEntry);
+            showToast(`${name} added & synced to all phones!`);
+          } catch (err) {
+            console.error('Add error:', err);
+            showToast('Failed to save to cloud.');
+          }
+        } else {
+          passengers.push(newEntry);
+          renderPassengers();
+          showToast(`${name} added to Route-02!`);
+        }
+      }
+    });
+
+    // Expose functions to inline HTML event handlers inside module scope
+    window.handleAdminToggle = handleAdminToggle;
+    window.requestAddPassenger = requestAddPassenger;
+    window.requestEditPassenger = requestEditPassenger;
+    window.requestDeletePassenger = requestDeletePassenger;
+    window.closePinModal = closePinModal;
+    window.closeAddModal = closeAddModal;
+    window.closeDeleteModal = closeDeleteModal;
+    window.openTruecallerModal = openTruecallerModal;
+    window.closeTruecallerModal = closeTruecallerModal;
+    window.showQuickDialerHelper = showQuickDialerHelper;
+    window.closeDialerSheet = closeDialerSheet;
+    window.copySingleNumber = copySingleNumber;
+    window.copyFullList = copyFullList;
+    window.resetFilters = resetFilters;
+
+    // Boot application & start real-time cloud sync
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPassengers();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
+```
